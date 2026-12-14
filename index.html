@@ -223,7 +223,8 @@ f.addEventListener('submit',async e=>{
   const btn=$('btn');btn.disabled=true;btn.querySelector('span').textContent='جاري تجهيز النموذج وإرساله...';
   try{
     const bytes=await buildPdf(),sid=$('sid').value.trim();
-    const file=new File([bytes],`طلب سكن مؤقت - ${sid}.pdf`,{type:'application/pdf'});
+    const sidA=sid.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[^0-9]/g,'');
+    const file=new File([bytes],`TempHousing_${sidA||'request'}.pdf`,{type:'application/pdf'});
     const dt=new DataTransfer();dt.items.add(file);$('out').files=dt.files;
     $('subj').value=`طلب سكن مؤقت – ${$('name').value.trim()} (${sid})`;
     $('rep').disabled=true;
